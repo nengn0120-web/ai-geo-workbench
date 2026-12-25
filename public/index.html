@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 数据采集与分析工作台</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">AI 数据采集与分析工作台 <small>MVP · 数据均为模拟</small></div>
+  <div class="spacer"></div>
+  <span id="llmBadge" class="badge" title="LLM 模式"></span>
+  <button id="btnImport" class="primary">加载测试数据</button>
+  <button id="btnReset" class="ghost" title="清空数据库并重新导入 seed（还原到初始异常状态）">重置并重新导入</button>
+</header>
+<nav>
+  <button data-tab="overview" class="tab active">总览</button>
+  <button data-tab="geo" class="tab">GEO 洞察与优化</button>
+  <button data-tab="tasks" class="tab">任务列表</button>
+  <button data-tab="audit" class="tab">巡检与修复</button>
+</nav>
+<div id="toast"></div>
+<main>
+  <section id="empty" class="card hidden">
+    <h3>尚未加载数据</h3>
+    <p>点击右上角「加载测试数据」，后端会校验并把 seed_all.json 持久化到 SQLite（重复点击是幂等的）。</p>
+  </section>
+
+  <div id="filters" class="filters hidden">
+    <label>品牌 <select id="fBrand"></select></label>
+    <label>产品/资产 <select id="fAsset"></select></label>
+    <label>AI 平台 <select id="fPlatform"></select></label>
+    <label>业务日期 <select id="fDate"></select></label>
+    <button id="fClear" class="ghost">清除筛选</button>
+  </div>
+
+  <section id="tab-overview" class="pane"></section>
+
+  <section id="tab-geo" class="pane hidden"></section>
+
+  <section id="tab-tasks" class="pane hidden">
+    <div class="filters">
+      <label>状态 <select id="fStatus"><option value="">全部</option><option value="valid">有效完成</option><option value="anomaly">异常</option><option value="in_progress">进行中</option></select></label>
+      <label>异常类型 <select id="fFlag"></select></label>
+      <label>搜索 <input id="fQ" placeholder="提问 / 资产 / task_key"></label>
+      <span id="taskCount" class="muted"></span>
+    </div>
+    <div class="card scroll"><table id="taskTable"></table></div>
+  </section>
+
+  <section id="tab-audit" class="pane hidden"></section>
+</main>
+
+<aside id="drawer" class="drawer hidden">
+  <div class="drawer-head"><b id="dTitle"></b><button id="dClose" class="ghost">关闭 ✕</button></div>
+  <div id="dBody"></div>
+</aside>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

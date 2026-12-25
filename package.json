@@ -1,0 +1,12 @@
+{
+  "name": "ai-collection-analysis-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server/index.js",
+    "start:live": "node --env-file=.env server/index.js",
+    "test": "node scripts/smoke.mjs"
+  }
+}
